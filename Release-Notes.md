@@ -6,10 +6,6 @@ questions about a particular release, don't hesitate to contact our support team
 # v0.0.1
 Development Preview.
 
-#v0.0.0
-
-first
-
 
 
 
