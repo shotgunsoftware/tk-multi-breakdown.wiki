@@ -1,6 +1,5 @@
-
 The Scene breakdown shows you a list of referenced content and tells you which items are out of date. 
-You access it from the Tank Menu.
+You access it from the Shotgun Menu.
 
 <center>
 ![Overview of the breakdown](images/breakdown.png) 
