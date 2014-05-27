@@ -6,11 +6,6 @@ questions about a particular release, don't hesitate to contact our support team
 # v1.0.1
 First public version in the app store.
 
-# v1.0.0
-First public release.
-
-# v0.0.1
-Development Preview.
 
 
 
