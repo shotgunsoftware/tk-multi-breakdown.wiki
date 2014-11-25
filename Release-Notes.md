@@ -3,6 +3,14 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.1.1
+Improved support for Sequence keys that are not called SEQ
+
+*Details:*
+
+- All sequence keys/fields are now supported in the same generic way
+
+
 # v1.1.0
 Added support for Mari
 
@@ -23,6 +31,8 @@ Minor tweaks and improvements
 
 # v1.0.1
 First public version in the app store.
+
+
 
 
 
