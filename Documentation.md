@@ -61,3 +61,17 @@ class BreakdownSceneOperations(Hook):
             # [-business logic here-]
 
 ```
+
+# API Access
+
+You can access the breakdown app programatically using its API. The following methods exist:
+
+### Showing the breakdown UI
+
+If you want to show the breakdown UI, execute the `show_breakdown_dialog()` method. Assuming the app is included under a `tk-multi-breakdown` section in your currently running environment, this could for example be done like this:
+
+```
+>>> import sgtk
+>>> e = sgtk.platform.current_engine()
+>>> e.apps["tk-multi-breakdown"].show_breakdown_dialog()
+```
