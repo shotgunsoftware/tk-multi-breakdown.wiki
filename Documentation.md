@@ -27,7 +27,7 @@ this is straight forward; a single call to `find_publish` will retrieve metadata
 the items passed in from the app, like this:
 
 ```
-class BreakdownSceneOperations(Hook):
+class BreakdownHook(Hook):
 
     def update(self, items):
         """
@@ -74,4 +74,84 @@ If you want to show the breakdown UI, execute the `show_breakdown_dialog()` meth
 >>> import sgtk
 >>> e = sgtk.platform.current_engine()
 >>> e.apps["tk-multi-breakdown"].show_breakdown_dialog()
+```
+
+### Running scene analysis
+
+You can programmatically run the scene analysis logic by executing the `analyze_scene()` method. This executes exactly the same logic that the breakdown UI uses when it builds the listing of scene items.
+
+The method returns a list of breakdown items. Each item is represented by a dictionary with a number of keys to describe the item. Only files whose path corresponds to a template in the Toolkit templates
+file will be detected. Files do not need to exist as publishes in Shotgun, however if they do, this method will return basic Shotgun publish metadata for them.
+
+The two keys `node_name` and `node_type` are used to return a DCC-centric 
+"address" or representation which makes it possible to identify the path
+within the DCC. In for example Maya and Nuke, this will return the 
+node name and type. The logic for this is implemented in the hooks and 
+will vary between DCCs. This method will attempt to connect to shotgun, but the number of calls made are
+constant and independent of the scene complexity.
+
+Here is an example of what the return data typically looks like:
+
+```
+{'fields': {'Sequence': 'aaa',
+            'Shot': 'aaa_00010',
+            'Step': 'Comp',
+            'eye': '%V',
+            'height': 1556,
+            'name': 'test',
+            'output': 'output',
+            'version': 1,
+            'width': 2048},
+ 'template': <Sgtk TemplatePath nuke_shot_render_pub_mono_dpx>,
+ 
+ 'node_name': 'Read2',
+ 'node_type': 'Read',
+ 
+ 'sg_data': {'code': 'aaa_00010_test_output_v001.%04d.dpx',
+             'entity': {'id': 1660, 'name': 'aaa_00010', 'type': 'Shot'},
+             'id': 1424,
+             'name': 'test',
+             'published_file_type': {'id': 3,
+                                     'name': 'Rendered Image',
+                                     'type': 'PublishedFileType'},
+             'task': {'id': 4714, 'name': 'Comp', 'type': 'Task'},
+             'type': 'PublishedFile',
+             'project': {'id': 234, 'name': 'Climp', 'type': 'Project'},
+             'version_number': 1},
+ }
+```
+
+
+
+### Breakdown API example
+
+Below is an example showing how to retrieve the scene breakdown and update all items
+that are not using the latest version.
+
+```
+# find the breakdown app instance
+import sgtk
+engine = sgtk.platform.current_engine()
+breakdown_app = engine.apps["tk-multi-breakdown"]
+
+# get list of breakdown items
+items = breakdown_app.analyze_scene()
+
+# now loop over all items
+for item in items:
+
+    # get the latest version on disk
+    latest_version = breakdown_app.compute_highest_version(item["template"], item["fields"])
+    
+    # if our current version is out of date, update it!
+    current_version = item["fields"]["version"]
+    if latest_version > current_version:
+        
+        # make a fields dictionary representing the latest version
+        latest_fields = copy.copy(item["fields"])
+        latest_fields["version"] = latest_version
+        
+        # request that the breakdown updates to the latest version
+        breakdown_app.update_item(item["node_type"], item["node_name"], item["template"], latest_fields)
+
 ```
