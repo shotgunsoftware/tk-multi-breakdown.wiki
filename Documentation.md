@@ -135,7 +135,7 @@ Here is an example of what a dictionary in the return data typically looks like:
 breakdown_items = analyze_scene()
 for item in breakdown_items:
    path = item["template"].apply_fields(item["fields"])
-``` 
+```
 
 
 ### Computing the highest version for an item
