@@ -90,7 +90,7 @@ node name and type. The logic for this is implemented in the hooks and
 will vary between DCCs. This method will attempt to connect to shotgun, but the number of calls made are
 constant and independent of the scene complexity.
 
-Here is an example of what the return data typically looks like:
+Here is an example of what a dictionary in the return data typically looks like:
 
 ```
 {'fields': {'Sequence': 'aaa',
@@ -121,6 +121,13 @@ Here is an example of what the return data typically looks like:
  }
 ```
 
+**Handy Tip!**: As you can see above, each item returns a `template` object and a `fields` dictionary to represent the path. If you want to see the actual raw path for the item, you can simply run `template_obj.apply_fields(fields_dict)`. In the context of one of the item dictionaries returned by this method, the code would be
+
+```
+breakdown_items = analyze_scene()
+for item in breakdown_items:
+   path = item["template"].apply_fields(item["fields"])
+``` 
 
 
 ### Breakdown API example
