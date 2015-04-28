@@ -76,7 +76,7 @@ If you want to show the breakdown UI, execute the `show_breakdown_dialog()` meth
 >>> e.apps["tk-multi-breakdown"].show_breakdown_dialog()
 ```
 
-### Running scene analysis
+### Running the scene analysis
 
 You can programmatically run the scene analysis logic by executing the `analyze_scene()` method. This executes exactly the same logic that the breakdown UI uses when it builds the listing of scene items.
 
@@ -128,6 +128,32 @@ breakdown_items = analyze_scene()
 for item in breakdown_items:
    path = item["template"].apply_fields(item["fields"])
 ``` 
+
+
+### Computing the highest version for an item
+
+In order to figure out the highest version for an item, use the 
+`compute_highest_version(template, fields)` method. The `template` and 
+`fields` parameters represent a path that should be analyzed are typically
+grabbed from the output of the `analyze_scene()` method. With the breakdown app, 
+the template key containing the version number is always required to be named `{version}`.
+
+This will perform a scan on disk to determine the highest version. The method returns the highest version number found on disk. See the usage example below for more details.
+
+
+### Updating a scene item
+
+In order to update an item, you can use the `update_item(node_type, node_name, template, fields)` 
+method. The `template` and 
+`fields` parameters represent a path that should be updated to. The `node_name` and `node_type` 
+parameters are used to identify which node in the scene should be modified. Typically, these
+values are grabbed from the output of the `analyze_scene()` method.
+
+This is similar to running the update in the breakdown UI. The actual 
+update call will be dispatched to a hook which handles the DCC specific logic.
+See the usage example below for more details.
+        
+
 
 
 ### Breakdown API example
