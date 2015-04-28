@@ -68,6 +68,10 @@ You can access the breakdown app programatically using its API. The following me
 
 ### Showing the breakdown UI
 
+```
+app_object.show_breakdown_dialog()
+```
+
 If you want to show the breakdown UI, execute the `show_breakdown_dialog()` method. Assuming the app is included under a `tk-multi-breakdown` section in your currently running environment, this could for example be done like this:
 
 ```
@@ -77,6 +81,10 @@ If you want to show the breakdown UI, execute the `show_breakdown_dialog()` meth
 ```
 
 ### Running the scene analysis
+
+```
+app_object.analyze_scene()
+```
 
 You can programmatically run the scene analysis logic by executing the `analyze_scene()` method. This executes exactly the same logic that the breakdown UI uses when it builds the listing of scene items.
 
@@ -132,6 +140,10 @@ for item in breakdown_items:
 
 ### Computing the highest version for an item
 
+```
+app_object.compute_highest_version(template, fields)
+```
+
 In order to figure out the highest version for an item, use the 
 `compute_highest_version(template, fields)` method. The `template` and 
 `fields` parameters represent a path that should be analyzed are typically
@@ -142,6 +154,10 @@ This will perform a scan on disk to determine the highest version. The method re
 
 
 ### Updating a scene item
+
+```
+app_object.update_item(node_type, node_name, template, fields)
+```
 
 In order to update an item, you can use the `update_item(node_type, node_name, template, fields)` 
 method. The `template` and 
