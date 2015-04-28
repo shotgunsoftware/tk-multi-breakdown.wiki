@@ -83,7 +83,7 @@ If you want to show the breakdown UI, execute the `show_breakdown_dialog()` meth
 ### Running the scene analysis
 
 ```
-app_object.analyze_scene()
+items = app_object.analyze_scene()
 ```
 
 You can programmatically run the scene analysis logic by executing the `analyze_scene()` method. This executes exactly the same logic that the breakdown UI uses when it builds the listing of scene items.
@@ -141,7 +141,7 @@ for item in breakdown_items:
 ### Computing the highest version for an item
 
 ```
-app_object.compute_highest_version(template, fields)
+highest_version = app_object.compute_highest_version(template, fields)
 ```
 
 In order to figure out the highest version for an item, use the 
