@@ -3,6 +3,11 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.4.3
+**2016-Feb-02**
+
+QA fix to remove alembic archive support
+
 # v1.4.2
 **2016-Feb-01**
 
@@ -58,6 +63,8 @@ Minor tweaks and improvements
 
 # v1.0.1
 First public version in the app store.
+
+
 
 
 
