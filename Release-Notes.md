@@ -3,6 +3,15 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.6.0
+**2019-Feb-06**
+
+Moves some internal version computation logic into a new hook!
+
+*Details:*
+
+Moves the logic for determining the highest version number available for a publish into a new hook so that it can be easily customized without having to fork the app
+
 # v1.5.0
 **2018-May-18**
 
@@ -82,7 +91,6 @@ Minor tweaks and improvements
 
 # v1.0.1
 First public version in the app store.
-
 
 
 
