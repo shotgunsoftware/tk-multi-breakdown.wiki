@@ -3,6 +3,18 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.6.1
+**2019-Aug-05**
+
+Bug fix for public methods.
+
+*Details:*
+
+Fixes a regression from `v1.6.0` with the public methods `app.compute_highest_version` and `app.analyze_scene`.
+Both methods should no longer throw a `the 'module' object has no attribute ... error.`.
+
+`app.compute_highest_version` should now make use of the `get_version_number.py` hook.
+
 # v1.6.0
 **2019-Feb-06**
 
