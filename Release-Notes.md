@@ -9,6 +9,7 @@ questions about a particular release, don't hesitate to contact our support team
 Bug Fix for an issue gathering references in Maya.
 
 *Details:*
+
 Fixes an issue in Maya if there was more than one instance of a reference in the scene, only one would be shown in the breakdown app.
 
 # v1.7.2
