@@ -3,6 +3,14 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v1.7.3
+**2020-Dec-09**
+
+Bug Fix for an issue gathering references in Maya.
+
+*Details:*
+Fixes an issue in Maya if there was more than one instance of a reference in the scene, only one would be shown in the breakdown app.
+
 # v1.7.2
 **2020-Oct-05**
 
